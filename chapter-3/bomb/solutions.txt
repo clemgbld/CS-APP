@@ -7,3 +7,5 @@ phase 3: 7 327
 phase 4: 7 0
 
 phase 5: ionefg
+
+phase 6: 4 3 2 1 6 5

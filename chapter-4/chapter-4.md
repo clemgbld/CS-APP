@@ -13,3 +13,45 @@ line .pos 0x100 indicates that the starting address of the object code should be
 0x10C rmmovq %rcx,-3(%rbx) # 0x4013FDFFFFFFFFFFFFF
 0x116 addq %rbx,%rcx # 0x6031
 0x118 jmp loop # 0x70000000000000010C
+
+## problem 4.2
+
+For each byte sequence listed, determine the Y86-64 instruction sequence it en-
+codes. If there is some invalid byte in the sequence, show the instruction sequence
+up to that point and indicate where the invalid value occurs. For each sequence,
+we show the starting address, then a colon, and then the byte sequence.
+
+A) 0x100: 30f3fcffffffffffffff40630008000000000000
+
+
+0x100: irmovq $-4, %rbx
+0x10A: rmmovq %rsi, 0x800(%rbx)
+0x114: halt
+
+B) 0x200: a06f800c020000000000000030f30a00000000000000
+
+0x200: pushq %rsi
+0x202: call 0x20C0
+0x20B: halt
+0x20C: irmovq $10 ,%rbx 
+
+
+C) 0x300: 5054070000000000000010f0b01f
+
+0x300: mrmovq 7(%rbp), $rsp
+0x30A: nop
+invalid sequence at 18 : 0xf0
+
+popq %rcx
+
+D) 0x400: 611373000400000000000000
+
+0x400: subq %rcx, %rbx
+0x402: je 0x0004
+0x40B: halt
+
+E) 0x500: 6362a0f0
+
+0x500: xorq %rsi, %rdx
+
+Fail at A0F0 doesn't match any byte codes pattern

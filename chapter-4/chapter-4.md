@@ -102,3 +102,31 @@ return *start * rproduct(start+1, count-1);
 Use the same argument passing and register saving conventions as x86-64 code
 does. You might find it helpful to compile the C code on an x86-64 machine and
 then translate the instructions to Y86-64.
+
+x86-64 version:
+rproduct                                                                                                                              │
+push   %rbp
+mov    %rsp,%rbp
+push   %rbx
+sub    $0x18,%rsp
+mov    %rdi,-0x18(%rbp)
+mov    %rsi,-0x20(%rbp)
+cmpq   $0x1,-0x20(%rbp)
+jg     L1
+mov    $0x1,%eax
+jmp    L2
+L1
+mov    -0x18(%rbp),%rax
+mov    (%rax),%rbx
+mov    -0x20(%rbp),%rax
+lea    -0x1(%rax),%rdx
+mov    -0x18(%rbp),%rax
+add    $0x8,%rax
+mov    %rdx,%rsi
+mov    %rax,%rdi
+call   rproduct 
+imul   %rbx,%rax
+.L2
+mov    -0x8(%rbp),%rbx
+leave
+ret

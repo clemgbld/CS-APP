@@ -55,3 +55,50 @@ E) 0x500: 6362a0f0
 0x500: xorq %rsi, %rdx
 
 Fail at A0F0 doesn't match any byte codes pattern
+
+## problem 4.3
+
+One common pattern in machine-level programs is to add a constant value to a
+register. With the Y86-64 instructions presented thus far, this requires first using an
+irmovq instruction to set a register to the constant, and then an addq instruction to
+add this value to the destination register. Suppose we want to add a new instruction
+iaddq with the following format:
+
+iaddq V , rb C O F rb V for the remaining spaces
+
+This instruction adds the constant value V to register rB.
+Rewrite the Y86-64 sum function of Figure 4.6 to make use of the iaddq
+instruction. In the original version, we dedicated registers %r8 and %r9 to hold
+constant values. Now, we can avoid using those registers altogether
+
+23 sum:
+26 xorq %rax,%rax # sum = 0
+27 andq %rsi,%rsi # Set CC
+28 jmp test # Goto test
+29 loop:
+30 mrmovq (%rdi),%r10 # Get *start
+31 addq %r10,%rax # Add to sum
+32 iaddq $8,%rdi # start++
+33 iaddq $-1,%rsi # count--. Set CC
+34 test:
+35 jne loop # Stop when 0
+36 ret # Return
+
+## problem 4.4
+
+Write Y86-64 code to implement a recursive product function rproduct, based
+on the following C code:
+
+```c
+long rproduct(long *start, long count)
+{
+if (count <= 1)
+return 1;
+return *start * rproduct(start+1, count-1);
+}
+```
+
+
+Use the same argument passing and register saving conventions as x86-64 code
+does. You might find it helpful to compile the C code on an x86-64 machine and
+then translate the instructions to Y86-64.

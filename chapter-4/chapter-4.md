@@ -104,7 +104,7 @@ does. You might find it helpful to compile the C code on an x86-64 machine and
 then translate the instructions to Y86-64.
 
 x86-64 version:
-rproduct                                                                                                                              │
+rproduct
 push   %rbp
 mov    %rsp,%rbp
 push   %rbx
@@ -130,3 +130,38 @@ imul   %rbx,%rax
 mov    -0x8(%rbp),%rbx
 leave
 ret
+
+Y86-64 version:
+
+rproduct
+pushq   %rbp
+rrmovq %rsp,%rbp
+pushq   %rbx
+irmovq $0x18, %r8
+subq   %r8,%rsp
+rmmovq %rdi,-0x18(%rbp)
+rmmovq %rsi,-0x20(%rbp)
+irmovq $1, %r8
+mrmovq -0x20(%rbp), %r9
+subq   %r8, %r9
+jg     L1
+irmovq $0x1,%eax
+jmp    L2
+L1
+mrmovq  -0x18(%rbp),%rax
+mrmovq  (%rax),%rbx
+mrmovq  -0x20(%rbp),%rax
+irmovq $0x1, %r8
+subq  %r8, %rax
+rrmovq   %rax,%rdx
+mrmovq  -0x18(%rbp),%rax
+irmovq  $0x8, %r8
+addq    %r8,%rax
+rrmovq  %rdx,%rsi
+rrmovq  %rax,%rdi
+call    rproduct
+imulq   %rbx,%rax
+.L2
+mrmovq    -0x8(%rbp),%rbx
+ret
+

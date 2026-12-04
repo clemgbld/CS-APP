@@ -182,11 +182,11 @@ jmp test # Goto test
 loop:
 mrmovq (%rdi),%r10 # Get *start
 irmovq $0 , %r11
-rrmovq %r10, %r12
-subq %r11, %r12 # *start < 0
-jl negate
+subq %r10, %r11
+jle pos 
+rrmovq %r11, %r10
+pos:
 addq %r10,%rax # Add to sum
-negate:
 irmovq $2, %r11
 mulq %r11, %r12 # double negative number
 subq %r12, %r10 # negative number - double negative number = negation
@@ -196,3 +196,34 @@ subq %r9,%rsi # count--. Set CC
 test:
 jne loop # Stop when 0
 ret
+
+## problem 4.6
+
+Modify the Y86-64 code for the sum function (Figure 4.6) to implement a function
+absSum that computes the sum of absolute values of an array. Use a conditional
+mov instruction within your inner loop.
+
+21 22 # long absSum(long *start, long count)
+# start in %rdi, count in %rsi
+absSum:
+irmovq $8,%r8 # Constant 8
+irmovq $1,%r9 # Constant 1
+xorq %rax,%rax # sum = 0
+andq %rsi,%rsi # Set CC
+jmp test # Goto test
+loop:
+mrmovq (%rdi),%r10 # Get *start
+irmovq $0 , %r11
+subq %r10, %r11
+cmovg %r11, %r10
+addq %r10,%rax # Add to sum
+irmovq $2, %r11
+mulq %r11, %r12 # double negative number
+subq %r12, %r10 # negative number - double negative number = negation
+addq %r10, %rax # add abs number to sum
+addq %r8,%rdi # start++
+subq %r9,%rsi # count--. Set CC
+test:
+jne loop # Stop when 0
+ret
+

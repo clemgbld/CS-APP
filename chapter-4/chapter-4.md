@@ -288,3 +288,12 @@ bool xor = (a || b) && !(a && b);
 What is the relation between the signals xor and eq defined above?
 
 eq defined above is the inverse of xor because xor is true when a or b is 1.0 whereas eq above is true only when a and b are 1.0 or a and b are 0.0.
+
+## problem 4.10
+
+Suppose you want to implement a word-level equality circuit using the exclusive-
+or circuits from Problem 4.9 rather than from bit-level equality circuits. Design
+such a circuit for a 64-bit word consisting of 64 bit-level exclusive-or circuits and
+two additional logic gates.
+
+[solution](./problem.4.10.png)

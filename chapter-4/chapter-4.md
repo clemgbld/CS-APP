@@ -297,3 +297,60 @@ such a circuit for a 64-bit word consisting of 64 bit-level exclusive-or circuit
 two additional logic gates.
 
 [solution](./problem.4.10.png)
+
+## problem 4.11
+
+The HCL code given for computing the minimum of three words contains four
+comparison expressions of the form X<= Y. Rewrite the code to compute the
+same result, but using only three comparisons.
+
+```c
+word Min3 = [
+A<=B &&A <=C: A;
+B <=C: B;
+1 : C;
+];
+```
+
+## problem 4.12
+
+Write HCL code describing a circuit that for word inputs A, B, and C selects the
+median of the three values. That is, the output equals the word lying between the
+minimum and maximum of the three inputs.
+
+```c
+word Median3 = [
+ (A >= B && A <= C) || (A >= C && A <= B) : A;
+ (B >= A && B <= C) || (B >= C && B <= A) : B;
+  1: C;
+];
+```
+
+## problem 4.13
+
+Fill in the right-hand column of the following table to describe the processing of
+the irmovq instruction on line 4 of the object code in Figure 4.17:
+
+
+        Generic               Specific
+stage   irmovq                irmovq $128, %rsp
+
+Fetch   icode :ifun ← M1[PC]  icode: ifun <- M1[0x16] = 3:0
+        rA :rB ← M1[PC + 1]   r1: rb M1[0x17] <- F: 4
+        valC ← M8[PC + 2]   valc <- M8[0x18] = 128
+        valP ← PC + 10     valP <- 0x20      
+
+Decode
+
+Execute  valE ← 0 + valC   valE <- 128
+
+Memory  
+
+Write back R[rB] ← valE   R[4] <- 128
+
+PC update  PC <- valP   PC <- 0x20
+
+How does this instruction execution modify the registers and the PC?
+
+PC go to 0x20 (the next instruction)
+%rsp become 128

@@ -227,3 +227,51 @@ test:
 jne loop # Stop when 0
 ret
 
+## problem 4.7
+
+Let us determine the behavior of the instruction pushq %rsp for an x86-64 pro-
+cessor. We could try reading the Intel documentation on this instruction, but a
+impler approach is to conduct an experiment on an actual machine. The C com-
+piler would not normally generate this instruction, so we must use hand-generated
+assembly code for this task. Here is a test function we have written (Web Aside
+asm:easm on page 214 describes how to write programs that combine C code with
+handwritten assembly code):
+
+1 .text
+2 .globl pushtest
+3 pushtest:
+4 movq %rsp, %rax # Copy stack pointer
+5 pushq %rsp Push # stack pointer
+6 popq %rdx # Pop it back
+7 subq %rdx, %rax # Return 0 or 4
+8 ret
+
+In our experiments, we find that function pushtest always returns 0. What
+does this imply about the behavior of the instruction pushq %rsp under x86-64?
+
+We can make the conclusion that the original value is pushed.
+
+## problem 4.8
+
+The following assembly-code function lets us determine the behavior of the in-
+struction popq %rsp for x86-64:
+
+1 .text
+2 .globl poptest
+3 poptest:
+4 movq %rsp, %rdi # Save stack pointer
+5 pushq $0xabcd # Push test value
+6 popq %rsp # Pop to stack pointer
+7 movq %rsp, %rax # Set popped value as return value
+8 movq %rdi, %rsp # Restore stack pointer
+9 ret
+
+We find this function always returns 0xabcd. What does this imply about the
+behavior of popq %rsp? 
+
+We can make the conclusion that it set %rsp to the value read from memory and not the stack pointer.
+
+What other Y86-64 instruction would have the exact same
+behavior?
+
+mrmovq (rsp), rsp

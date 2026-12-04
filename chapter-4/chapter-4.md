@@ -275,3 +275,16 @@ What other Y86-64 instruction would have the exact same
 behavior?
 
 mrmovq (rsp), rsp
+
+## problem 4.9
+
+Write an HCL expression for a signal xor, equal to the exclusive-or of inputs a
+and b.
+
+```c
+bool xor = (a || b) && !(a && b);
+```
+
+What is the relation between the signals xor and eq defined above?
+
+eq defined above is the inverse of xor because xor is true when a or b is 1.0 whereas eq above is true only when a and b are 1.0 or a and b are 0.0.

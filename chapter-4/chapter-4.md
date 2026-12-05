@@ -354,3 +354,64 @@ How does this instruction execution modify the registers and the PC?
 
 PC go to 0x20 (the next instruction)
 %rsp become 128
+
+## problem 4.14
+
+Fill in the right-hand column of the following table to describe the processing of
+the popq instruction on line 7 of the object code in Figure 4.17.
+
+            Generic                 Specific
+Stage       popq rA                 popq %rax
+
+Fetch       icode :ifun ← M1[PC]   icode:ifunc <- M1[0x2C] = B:0
+            rA :rB ← M1[PC + 1]  rA: rB <- M1[0x2D] = 0:F
+            valP ← PC + 2      valP <- 0x2D
+
+Decode      valA ← R[%rsp]     valA <- R[%rsp] = 120
+            valB ← R[%rsp]     valB <- R[%rsp] = 120
+
+Execute     valE ← valB + 8  valE <- 128 + 8 = 128
+
+Memory      valM ← M8[valA]  valM <- M8[120]
+
+Write back  R[%rsp] ← valE   R[%rsp] ← 128
+            R[rA] ← valM   R[rA] <- 9
+
+PC update   PC ← 0x2D
+
+What effect does this instruction execution have on the registers and the PC?
+
+it sets rax to 9 and increment %rsp by 8 which become 128 and the PC advance of 2 byte 0x2C -> 0X2E
+
+## problem 4.15
+
+What would be the effect of the instruction pushq %rsp according to the steps
+listed in Figure 4.20? 
+
+Fetch     icode :ifun ← M1[PC] = A:0
+          rA :rB ← M1[PC + 1] = 4:F
+
+          valP ← PC + 2 
+
+Decode    valA ← R[%rsp]
+          valB ← R[%rsp]
+
+Execute   valE ← valB + (−8)
+
+Memory    M8[valE] ← valA
+
+Write back R[%rsp] ← valE 
+
+PC update  PC ← valP 
+Does this conform to the desired behavior for Y86-64, as
+determined in Problem 4.7?
+
+Yes it does conform to the desired behavior for Y86-64 we read %rsp from memory then decrement it's value then we do M8[decremented %rsp] = %rsp and then wirte the new memory location at R[%rsp]
+
+## problem 4.16
+
+Assume the two register writes in the write-back stage for popq occur in the order
+listed in Figure 4.20. What would be the effect of executing popq %rsp? Does this
+conform to the desired behavior for Y86-64, as determined in Problem 4.8?
+
+Yes it would conformed to the desired behavior for Y86-64 before it read M8[%rsp] value for memory and place it into valA before incrementing the pointer.

@@ -464,3 +464,9 @@ What effect would this instruction execution have on the registers, the PC,
 and the memory?
 
 %rsp = 120, M8[120] = 0x40, PC = 0x41
+
+## problem 4.19
+
+```c
+bool need_valC = icode in {IIRMOVQ, IRMMOVQ, IMRMOVQ, IJXX,ICALL};
+```

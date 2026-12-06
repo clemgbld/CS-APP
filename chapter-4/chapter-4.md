@@ -415,3 +415,52 @@ listed in Figure 4.20. What would be the effect of executing popq %rsp? Does thi
 conform to the desired behavior for Y86-64, as determined in Problem 4.8?
 
 Yes it would conformed to the desired behavior for Y86-64 before it read M8[%rsp] value for memory and place it into valA before incrementing the pointer.
+
+## problem 4.17
+
+We can see by the instruction encodings (Figures 4.2 and 4.3) that the rrmovq
+instruction is the unconditional version of a more general class of instructions
+that include the conditional moves. Show how you would modify the steps for the
+rrmovq instruction below to also handle the six conditional move instructions.
+You may find it useful to see how the implementation of the jXX instructions
+(Figure 4.21) handles conditional behavior.
+
+Stage   cmovXX rA, rB
+Fetch     icode :ifun ← M1[PC]
+          a:rB ← M1[PC + 1]
+          valP ← PC + 2
+
+Decode    valA ← R[rA]
+
+Execute   Cnd <- Cond(CC,ifun) 
+          valE ← 0 + valA
+
+Memory
+Write back if(Cnd) R[rB] ← valE
+PC update PC ← valP
+
+## problem 4.18
+
+Fill in the right-hand column of the following table to describe the processing of
+the call instruction on line 9 of the object code in Figure 4.17:
+
+Generic Specific
+Stage       call Dest             call 0x041
+Fetch   icode :ifun ← M1[PC]      icode: ifun <- M1[0x37] = 8:0
+        valC ← M8[PC + 1]         valC ← M8[0x38] = 0x41
+        valP ← PC + 9           valP <- 0x40
+
+Decode  valB ← R[%rsp]            valB <- 128
+
+Execute valE ← valB + (−8)      valE <- 120
+
+Memory  M8[valE] ← valP           M8[120] ← 0x40
+
+Write back R[%rsp] ← valE       R[%rsp] = 120
+
+PC update  PC ← valC            PC = 0x41 
+
+What effect would this instruction execution have on the registers, the PC,
+and the memory?
+
+%rsp = 120, M8[120] = 0x40, PC = 0x41

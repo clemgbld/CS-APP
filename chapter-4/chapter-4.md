@@ -487,4 +487,93 @@ word srcB = [
 ];
 ```
 
+## problem 4.21
+
+Register ID dstM indicates the destination register for write port M, where valM,
+the value read from memory, is stored. This is shown in Figures 4.18 to 4.21 as the
+second step in the write-back stage. Write HCL code for dstM.
+
+```c
+word dstM = [
+    icode in { IMRMOVQ, IPOPQ } : rA;
+   1 : RNONE; # don't need register
+]
+```
+
+## problem 4.22
+
+Only the popq instruction uses both register file write ports simultaneously. For
+the instruction popq %rsp, the same address will be used for both the E and M
+write ports, but with different data. To handle this conflict, we must establish a
+priority among the two write ports so that when both attempt to write the same
+register on the same cycle, only the write from the higher-priority port takes place.
+Which of the two ports should be given priority in order to implement the desired
+behavior, as determined in Practice Problem 4.8?
+
+The write port dstM should be given the priority in order to achieve the desired behavior.
+
+## problem 4.23
+
+Based on the first operand of the first step of the execute stage in Figures 4.18 to
+4.21, write an HCL description for the signal aluB in SEQ.
+
+```c
+word aluB = [
+  icode in { IOPQ, IRMMOVQ, IMRMOVQ, IPUSHQ, IPOPQ, ICALL, IRET }: valB;
+  icode in { IRRMOVQ, IIRMOVQ}: 0;
+  # Other instructions don't need alu
+]
+```
+
+
+## problem 4.24
+
+The conditional move instructions, abbreviated cmovXX, have instruction code
+IRRMOVQ. As Figure 4.28 shows, we can implement these instructions by making
+use of the Cnd signal, generated in the execute stage. Modify the HCL code for
+dstE to implement these instructions.
+
+```c
+word dstE = [
+Cnd && icode == IRRMOVQ: rB;
+icode in { IIRMOVQ, IOPQ} : rB;
+icode in { IPUSHQ, IPOPQ, ICALL, IRET } : RRSP;
+1 : RNONE; # Don’t write any register
+];
+```
+
+## problem 4.25
+
+Looking at the memory operations for the different instructions shown in Fig-
+ures 4.18 to 4.21, we can see that the data for memory writes are always either
+valA or valP. Write HCL code for the signal mem_data in SEQ.
+
+```c
+word mem_data = [
+  icode in { IRMMOVQ, IPUSHQ } : valA;
+icode == ICALL: valP
+]
+```
+
+## problem 4.26
+We want to set the control signal mem_write only for instructions that write data
+to memory. Write HCL code for the signal mem_write in SEQ
+
+```c
+bool mem_read = icode in { IRMMOVQ, IPUSHQ, ICALL };
+```
+
+## problem 4.27
+
+Write HCL code for Stat, generating the four status codes SAOK, SADR, SINS, and
+SHLT (see Figure 4.26).
+
+```c
+word Stat = [
+  icode == 0: SHLT;
+  instr_valid: SAOK;
+  imem_error || dmem_error: SADR;
+  1: SINS
+]
+```
 

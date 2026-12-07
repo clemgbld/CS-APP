@@ -467,6 +467,24 @@ and the memory?
 
 ## problem 4.19
 
+Write HCL code for the signal need_valC in the SEQ implementation.
+
 ```c
 bool need_valC = icode in {IIRMOVQ, IRMMOVQ, IMRMOVQ, IJXX,ICALL};
 ```
+
+## problem 4.20
+
+The register signal srcB indicates which register should be read to generate the
+signal valB. The desired value is shown as the second step in the decode stage in
+Figures 4.18 to 4.21. Write HCL code for srcB.
+
+```c
+word srcB = [
+   icode in { IOPL, IRMMOVQ, IMRMOVQ } : rA;
+   icode in { IPUSHQ, IPOPQ, ICALL, IRET } : RRSP;
+   1 : RNONE; # don't need register
+];
+```
+
+

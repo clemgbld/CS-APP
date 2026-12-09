@@ -614,3 +614,18 @@ the maximum throughput is 100ps and the latency is 400ps and the throughput is 1
 
 the clock register are between a and b, b and c, c and d, d and e and after f.
 
+## problem 4.29
+
+Suppose we could take the system of Figure 4.32 and divide it into an arbitrary
+number of pipeline stages k, each having a delay of 300/k, and with each pipeline
+register having a delay of 20 ps
+
+A) What would be the latency and the throughput of the system, as functions
+of k?
+
+the latency of the system would be 300 + 20k and the throughput would be 1/ (300/k + 20) = 1000k/300 + 20k
+
+B) What would be the ultimate limit on the throughput?
+
+
+1000/20 = 50 GIPS

@@ -577,3 +577,40 @@ word Stat = [
 ]
 ```
 
+## problem 4.28
+
+Suppose we analyze the combinational logic of Figure 4.32 and determine that it
+can be separated into a sequence of six blocks, named A to F, having delays of 80,
+30, 60, 50, 70, and 10 ps, respectively, illustrated as follows:
+We can create pipelined versions of this design by inserting pipeline registers
+between pairs of these blocks. Different combinations of pipeline depth (how
+many stages) and maximum throughput arise, depending on where we insert the
+pipeline registers. Assume that a pipeline register has a delay of 20 ps.
+
+A) Inserting a single register gives a two-stage pipeline. Where should the
+register be inserted to maximize throughput? What would be the throughput
+and latency?
+
+
+We should insert the register between C and D.
+
+A stage is 190 ps and the latency 380 ps, the throughput 5.26 GIPS
+
+B) Where should two registers be inserted to maximize the throughput of a
+three-stage pipeline? What would be the throughput and latency?
+
+A stage is 130 ps and the latency 390ps , the throughput is 7.69
+
+C) Where should three registers be inserted to maximize the throughput of a
+4-stage pipeline? What would be the throughput and latency?
+
+A stage is 110 ps and the latency 440ps , the throughput is 9.09 GIPS 
+
+D) What is the minimum number of stages that would yield a design with the
+maximum achievable throughput? Describe this design, its throughput, and
+its latency.
+
+the maximum throughput is 100ps and the latency is 400ps and the throughput is 10 GIPS
+
+the clock register are between a and b, b and c, c and d, d and e and after f.
+

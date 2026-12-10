@@ -629,3 +629,17 @@ B) What would be the ultimate limit on the throughput?
 
 
 1000/20 = 50 GIPS
+
+## problem 4.30
+
+Write HCL code for the signal f_stat, providing the provisional status for the
+fetched instruction.
+
+```c
+word f_stat = [
+  imem_error:SADR;
+  icode == 0: SHLT;
+  instr_valid: SAOK;
+  1: SINS
+]
+```

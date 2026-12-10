@@ -643,3 +643,20 @@ word f_stat = [
   1: SINS
 ]
 ```
+
+## problem 4.31
+
+The block labeled “dstE” in the decode stage generates the register ID for the E
+port of the register file, based on fields from the fetched instruction in pipeline
+register D. The resulting signal is named d_dstE in the HCL description of PIPE.
+Write HCL code for this signal, based on the HCL description of the SEQ signal
+dstE. (See the decode stage for SEQ in Section 4.3.4.) Do not concern yourself
+with the logic to implement conditional moves yet
+
+```c
+word d_dstE = [
+icode in { IIRMOVQ, IOPQ} : D_rB;
+icode in { IPUSHQ, IPOPQ, ICALL, IRET } : RRSP;
+1 : RNONE; # Don’t write any register
+];
+```

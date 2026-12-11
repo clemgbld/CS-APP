@@ -637,7 +637,7 @@ fetched instruction.
 
 ```c
 word f_stat = [
-  imem_error:SADR;
+  imem_error: SADR;
   icode == 0: SHLT;
   instr_valid: SAOK;
   1: SINS
@@ -731,5 +731,31 @@ d_srcB == M_dstE : M_valE; # Forward valE from memory
 d_srcB == W_dstM : W_valM; # Forward valM from write back
 d_srcB == W_dstE : W_valE; # Forward valE from write back
 1 : d_rvalB; # Use value read from register file
+];
+```
+
+## problem 4.35
+
+Our second case in the HCL code for d_valA uses signal e_dstE to see whether
+to select the ALU output e_valE as the forwarding source. Suppose instead that
+we use signal E_dstE, the destination register ID in pipeline register E for this
+selection. Write a Y86-64 program that would give an incorrect result with this
+modified forwarding logic.
+
+irmovq $10, %rdx
+xorq %rax, %rax
+cmovne %rax, %rdx
+rrmovq %rdx, %rsp
+
+## problem 4.36
+
+In this stage, we can complete the computation of the status code Stat by detecting
+the case of an invalid address for the data memory. Write HCL code for the signal
+m_stat.
+
+```c
+word m_stat = [
+  dmem_error: SADR;
+  1: M_stat;
 ];
 ```

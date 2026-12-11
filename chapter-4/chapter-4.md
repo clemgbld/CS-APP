@@ -717,3 +717,19 @@ d_srcA == W_dstM : W_valM; # Forward valM from write back
 5 nop                 # popq %rsp is in the execute stage
 6 nop                 # popq %rsp is in the memory stage and will  forward 0x108 and 5 in the write back stage
 7 rrmovq %rsp,%rax    # move %rsp 0x108 into %rax
+
+## problem 4.34
+
+Write HCL code for the signal d_valB, giving the value for source operand valB
+supplied to pipeline register E.
+
+```c
+word d_valA = [
+d_srcB == e_dstE : e_valE; # Forward valE from execute
+d_srcB == M_dstM : m_valM; # Forward valM from memory
+d_srcB == M_dstE : M_valE; # Forward valE from memory
+d_srcB == W_dstM : W_valM; # Forward valM from write back
+d_srcB == W_dstE : W_valE; # Forward valE from write back
+1 : d_rvalB; # Use value read from register file
+];
+```

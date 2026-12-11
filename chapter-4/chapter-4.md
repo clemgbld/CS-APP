@@ -660,3 +660,60 @@ icode in { IPUSHQ, IPOPQ, ICALL, IRET } : RRSP;
 1 : RNONE; # Don’t write any register
 ];
 ```
+
+## problem 4.32
+
+Suppose the order of the third and fourth cases (the two forwarding sources
+from the memory stage) in the HCL code for d_valA were reversed. Describe the
+resulting behavior of the rrmovq instruction (line 5) for the following program:
+
+```c
+// reversed 3rd and 4th cases.
+word d_valA = [
+D_icode in { ICALL, IJXX } : D_valP; # Use incremented PC
+d_srcA == e_dstE : e_valE; # Forward valE from execute
+d_srcA == M_dstE : M_valE; # Forward valE from memory
+d_srcA == M_dstM : m_valM; # Forward valM from memory
+d_srcA == W_dstM : W_valM; # Forward valM from write back
+d_srcA == W_dstE : W_valE; # Forward valE from write back
+1 : d_rvalA; # Use value read from register file
+];
+
+```
+
+1 irmovq $5, %rdx     #%rdx = 5
+2 irmovq $0x100,%rsp  #%rsp = 0x100
+3 rmmovq %rdx,0(%rsp) #put 5, in at the top of the stack at address 0x100
+4 popq %rsp           # forward 0x108 and 5 in the memory stage, %rsp = 5
+5 rrmovq %rsp,%rax    # move 0x108 instead of 5 because the 3rd and 4th cases are reversed into %rax
+
+The result is that %rax = 0x108
+
+
+## problem 4.33
+
+Suppose the order of the fifth and sixth cases (the two forwarding sources from
+the write-back stage) in the HCL code for d_valA were reversed. Write a Y86-64
+program that would be executed incorrectly. Describe how the error would occur
+and its effect on the program behavior.
+
+```c
+// reversed 5th and 6th cases.
+word d_valA = [
+D_icode in { ICALL, IJXX } : D_valP; # Use incremented PC
+d_srcA == e_dstE : e_valE; # Forward valE from execute
+d_srcA == M_dstM : m_valM; # Forward valM from memory
+d_srcA == M_dstE : M_valE; # Forward valE from memory
+d_srcA == W_dstE : W_valE; # Forward valE from write back
+d_srcA == W_dstM : W_valM; # Forward valM from write back
+1 : d_rvalA; # Use value read from register file
+];
+```
+
+1 irmovq $5, %rdx     # %rdx = 5
+2 irmovq $0x100,%rsp  # %rsp = 0x100
+3 rmmovq %rdx,0(%rsp) # put 5, in at the top of the stack at address 0x100
+4 popq %rsp           # %rsp = 5 memory stage
+5 nop                 # popq %rsp is in the execute stage
+6 nop                 # popq %rsp is in the memory stage and will  forward 0x108 and 5 in the write back stage
+7 rrmovq %rsp,%rax    # move %rsp 0x108 into %rax

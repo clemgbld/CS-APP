@@ -759,3 +759,24 @@ word m_stat = [
   1: M_stat;
 ];
 ```
+
+## problem 4.37
+
+Write a Y86-64 assembly-language program that causes combination A to arise
+and determines whether the control logic handles it correctly.
+
+irmovq Stack, $rsp
+irmovq rntp, $rdx
+pushq rntp
+xorq %rax, %rax
+jne target
+irmovq $10, %rax
+halt
+target: ret #target
+irmovq $5, %rax
+rntp: irmovq $6, %rax
+halt
+
+
+The jxx instruction cancel the ret one before it reaches its write stage so it is ok, and the bubbling that the ret trigger won't cause any effect.
+

@@ -839,3 +839,13 @@ bool M_bubble = m_stat in {SADR, SINS, SHLT} || W_stat in {SADR, SINS, SHLT};
 bool W_stall = W_stat in {SADR, SINS, SHLT};
 ```
 
+## problem 4.43
+
+Suppose we use a branch prediction strategy that achieves a success rate of 65%,
+such as backward taken, forward not taken (BTFNT), as described in Section
+4.5.4. What would be the impact on CPI, assuming all of the other frequencies are
+not affected?
+
+The new product for the mispredicted branch is 0,2 * 0,35 * 2 = 0.14
+
+if we add that to the other unchanged products we got a CPI of 0.14 + 0.05 +  0.04 = 1.25 an improvement of arround 8 % compared at the old CPI of 1.27

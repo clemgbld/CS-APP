@@ -816,3 +816,26 @@ bool E_bubble = E_icode in { IMRMOVQ, IPOPQ } &&
 E_dstM in { d_srcA, d_srcB } ||
 (E_code == IJXX && !e_Cnd);
 ```
+
+## problem 4.41
+
+Write HCL code for the signal set_cc in the PIPE implementation. This should
+only occur for OPq instructions, and should consider the effects of program excep-
+tions.
+
+```c
+bool set_cc = E_icode == IOPQ && !m_stat in {SADR, SINS, SHLT} && !W_stat in {SADR, SINS, SHLT};
+```
+
+## problem 4.42
+
+Write HCL code for the signals M_bubble and W_stall in the PIPE implemen-
+tation. The latter signal requires modifying the exception condition listed in Fig-
+ure 4.64.
+
+```c
+bool M_bubble = m_stat in {SADR, SINS, SHLT} || W_stat in {SADR, SINS, SHLT};
+
+bool W_stall = W_stat in {SADR, SINS, SHLT};
+```
+

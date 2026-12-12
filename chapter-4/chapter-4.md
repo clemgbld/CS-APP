@@ -780,3 +780,18 @@ halt
 
 The jxx instruction cancel the ret one before it reaches its write stage so it is ok, and the bubbling that the ret trigger won't cause any effect.
 
+## problem 4.38
+
+Write a Y86-64 assembly-language program that causes combination B to arise
+and completes with a halt instruction if the pipeline operates correctly.
+
+irmovq Stack , %rsp
+irmovq target, %rax
+irmovq $0x100,  %rdx
+rmmovq %rax,  0(%rdx) 
+irmovq $0x200, %rdi
+rmmovq %rdx, 0(%rdi)
+mrmovq 0(%rdi), %rsp
+ret
+irmovq $5, %rbx
+target: halt

@@ -795,3 +795,24 @@ mrmovq 0(%rdi), %rsp
 ret
 irmovq $5, %rbx
 target: halt
+
+## problem 4.39
+
+Write HCL code for the signal D_stall in the PIPE implementation.
+
+```c
+bool D_stall =
+# Conditions for a load/use hazard
+E_icode in { IMRMOVQ, IPOPQ } &&
+E_dstM in { d_srcA, d_srcB };
+```
+
+## problem 4.40
+
+Write HCL code for the signal E_bubble in the PIPE implementation.
+
+```c
+bool E_bubble = E_icode in { IMRMOVQ, IPOPQ } &&
+E_dstM in { d_srcA, d_srcB } ||
+(E_code == IJXX && !e_Cnd);
+```

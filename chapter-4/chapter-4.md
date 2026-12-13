@@ -849,3 +849,27 @@ not affected?
 The new product for the mispredicted branch is 0,2 * 0,35 * 2 = 0.14
 
 if we add that to the other unchanged products we got a CPI of 0.14 + 0.05 +  0.04 = 1.25 an improvement of arround 8 % compared at the old CPI of 1.27
+
+## problem 4.44
+
+Let us analyze the relative performance of using conditional data transfers versus
+conditional control transfers for the programs you wrote for Problems 4.5 and 4.6.
+Assume that we are using these programs to compute the sum of the absolute
+values of a very long array, and so the overall performance is determined largely by
+the number of cycles required by the inner loop. Assume that our jump instructions
+are predicted as being taken, and that around 50% of the array values are positive.
+
+A) On average, how many instructions are executed in the inner loops of the
+two programs?
+
+12.5 for 4.5 and 12 for 4.6
+
+B) On average, how many instructions are executed in the inner loops of the
+two programs?
+
+1 bubble on average for 4.5 and 0 bubble for 4.6.
+
+C) What is the average number of clock cycles required per array element for
+the two programs?
+
+12.5 + 1 (bubble) = 13.5 cycles on average for 4.5 and the average cycle is the same as the average of instruction for 4.6 which is 12.

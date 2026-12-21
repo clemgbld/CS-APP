@@ -1,0 +1,2 @@
+compile:
+make clean && make CFLAGS="-std=gnu17 -Wno-deprecated-non-prototype -fcommon"

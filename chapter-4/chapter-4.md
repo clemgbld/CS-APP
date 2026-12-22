@@ -873,3 +873,27 @@ C) What is the average number of clock cycles required per array element for
 the two programs?
 
 12.5 + 1 (bubble) = 13.5 cycles on average for 4.5 and the average cycle is the same as the average of instruction for 4.6 which is 12.
+
+## problem 4.51
+
+Practice Problem 4.3 introduced the iaddq instruction to add immediate data to a
+register. Describe the computations performed to implement this instruction. Use
+the computations for irmovq and OPq (Figure 4.18) as a guide.
+
+stage         iaddq
+
+Fetch         icode:fun <-M1[PC]
+              ra:rb <- M1[PC + 1]
+              valC <- M1[PC + 2]
+              valP <- PC + 10
+
+Decode        valB <- R[rb]
+
+
+Execute       valE <- valC + valB
+
+Memory
+
+Write back    R[rb] <- valE
+
+PC update     PC <- valP

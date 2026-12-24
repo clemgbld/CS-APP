@@ -1,2 +1,4 @@
 compile:
 make clean && make CFLAGS="-std=gnu17 -Wno-deprecated-non-prototype -fcommon"
+
+ make clean && make CFLAGS="-std=gnu17 -Wno-deprecated-non-prototype -fcommon" VERSION=full GUIMODE=-DHAS_GUI TKINC="-isystem /usr/include/tcl8.6 -DUSE_INTERP_RESULT -Wno-deprecated-declarations"   TKLIBS="-L/usr/lib -ltk -ltcl -lm -Wl,--defsym=matherr=0"

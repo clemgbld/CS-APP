@@ -325,3 +325,81 @@ run on random data.
 Rewrite the code so that the effect of the conditional
 
 answers : ./merge.c and ./merge.s
+
+## problem 5.10
+
+As another example of code with potential load-store interactions, consider the
+following function to copy the contents of one array to another:
+
+```c
+1 void copy_array(long *src, long *dest, long n)
+2 {
+3 long i;
+4 for(i=0;i<n;i++)
+5 dest[i] = src[i];
+6 }
+```
+
+A) What would be the effect of the call copy_array(a+1,a,999)?
+
+it would shift element to the right like that  example 1, 2 , 3 , 4 -> 2, 3, 4, 4
+
+B) What would be the effect of the call copy_array(a,a+1,999)?
+
+It would set the entire array elements to the value of the first element  example 1, 2 , 3 , 4 -> 1, 1, 1, 1
+
+
+C) Our performance measurements indicate that the call of part A has a CPE
+of 1.2 (which drops to 1.0 when the loop is unrolled by a factor of 4), while
+the call of part B has a CPE of 5.0. To what factor do you attribute this
+performance difference?
+
+The performance difference is that there is a load write dependency in the case of copy_array(a,a+1,999) because before going to the next iteration we must wait that the previous element has been written to the next
+
+D) What performance would you expect for the call copy_array(a,a,999)?
+
+Same than copy_array(a+1,a,999) since there is no dependency between store and load.
+
+## problem 5.11
+
+We saw that our measurements of the prefix-sum function psum1 (Figure 5.1) yield
+a CPE of 9.00 on a machine where the basic operation to be performed, floating-
+point addition, has a latency of just 3 clock cycles. Let us try to understand why
+our function performs so poorly.
+The following is the assembly code for the inner loop of the function:
+
+Inner loop of psum1
+a in %rdi, i in %rax, cnt in %rdx
+1 .L5: loop:
+2 vmovss -4(%rsi,%rax,4), %xmm0     # Get p[i-1]
+3 vaddss (%rdi,%rax,4), %xmm0, %xmm0      # Add a[i]
+4 vmovss %xmm0, (%rsi,%rax,4)       # Store at p[i]
+5 addq $1, %rax         # Increment i
+6 cmpq %rdx, %rax       # Compare i:cnt
+7 jne .L5       # If !=, goto loop
+
+Perform an analysis similar to those shown for combine3 (Figure 5.14) and for
+write_read (Figure 5.36) to diagram the data dependencies created by this loop,
+and hence the critical path that forms as the computation proceeds. Explain why
+the CPE is so high.
+
+We can see that this function has read write dependency it must load the previous and current element then add them before storing them in the current position which will become the previous position that has to be loaded in the next iteration.
+
+## problem 5.12
+
+Rewrite the code for psum1 (Figure 5.1) so that it does not need to repeatedly
+retrieve the value of p[i] from memory. You do not need to use loop unrolling.
+We measured the resulting code to have a CPE of 3.00, limited by the latency of
+floating-point addition.
+
+```c
+void psum1(float a[], float p[], long n){
+  long i;
+  float psum = a[0];
+  p[0] = a[0];
+  for(i = 1; i < n; i++){
+    psum = psum + a[i];
+    p[i] = psum;
+  }
+}
+```

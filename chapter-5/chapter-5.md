@@ -250,3 +250,46 @@ acc = acc OP data[i];
  *dest = acc;
  }
 ```
+
+## problem 5.8
+
+Consider the following function for computing the product of an array of ndouble-
+precision numbers. We have unrolled the loop by a factor of 3.
+
+```c
+double aprod(double a[], long n)
+{
+  long i;
+  double x, y, z;
+  doubler=1;
+
+  for (i = 0; i < n-2; i+= 3) {
+    x = a[i]; y = a[i+1]; z = a[i+2];
+    r=r*x*y*z;/*Product computation */
+  }
+  for(;i<n;i++){
+      r *= a[i];
+    }
+  return r;
+}
+```
+
+
+For the line labeled “Product computation,” we can use parentheses to cre-
+ate five different associations of the computation, as follows:
+r=((r*x)*y)*z;/*A1*/
+r=(r*(x*y))*z;/*A2*/
+r=r*((x*y)*z);/*A3*/
+r=r*(x*(y*z)); /* A4 */
+r=(r*x)*(y*z);/*A5*/
+
+Assume we run these functions on a machine where floating-point multiplication
+has a latency of 5 clock cycles. Determine the lower bound on the CPE set by
+the data dependencies of the multiplication. (Hint: It helps to draw a data-flow  
+representation of how r is computed on every iteration
+
+A1 = 5
+A2 = 3.33
+A5 = 3.33
+A3 = 1.67
+A4 = 1.67

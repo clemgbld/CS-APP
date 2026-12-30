@@ -293,3 +293,35 @@ A2 = 3.33
 A5 = 3.33
 A3 = 1.67
 A4 = 1.67
+
+## problem 5.9
+
+The traditional implementation of the merge step of mergesort requires three
+loops [98]:
+```c
+1 void merge(long src1[], long src2[], long dest[], long n) {
+2 long i1 = 0;
+3 long i2 = 0;
+4 long id = 0;
+5 while (i1 < n && i2 < n) {
+6 if (src1[i1] < src2[i2])
+7 dest[id++] = src1[i1++];
+8 else
+9 dest[id++] = src2[i2++];
+10 }
+11 while (i1 < n)
+12 dest[id++] = src1[i1++];
+13 while (i2 < n)
+14 dest[id++] = src2[i2++];
+15 }
+
+```
+The branches caused by comparing variables i1 and i2 to n have good prediction
+performance—the only mispredictions occur when they first become false. The
+comparison between values src1[i1] and src2[i2] (line 6), on the other hand,
+is highly unpredictable for typical data. This comparison controls a conditional
+branch, yielding a CPE (where the number of elements is 2n) of around 15.0 when
+run on random data.
+Rewrite the code so that the effect of the conditional
+
+answers : ./merge.c and ./merge.s

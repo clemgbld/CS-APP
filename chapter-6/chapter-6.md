@@ -23,3 +23,74 @@ sectors per track, and 1,024 bytes per sector?
 Capacity = 1024 bytes/sector * 500 sectors/ track * 15000 tracks/surface * 2 surfaces / platter * 3 platters /disk
 
 Capacity = 46,08 GB
+
+## problem 6.3
+
+Estimate the average time (in ms) to access a sector on the following disk:
+Parameter Value
+Rotational rate 12,000 RPM
+Tavg seek 5ms
+Average number of sectors/track 300
+
+Tavg rotation = 1/2 * Tmax rotation
+      1/2 * (60/12000 RPM) * 1000ms/sec
+
+Tavg rotation = 2.5ms
+
+Tavg transfer = 60/12000 RPM * 1/300 sectors/track * 1000 ms/sec
+
+Tavg transfer = 0.016
+
+T access = Tavg seek + Tavg rotation + Tavg transfer
+
+T access = 5 + 2.5 + 0.016
+
+T access = 7.516 ms
+
+## problem 6.4
+
+Suppose thata1MBfileconsisting of 512-byte logical blocks is stored on a disk
+drive with the following characteristics:
+
+Parameter Value
+Rotational rate 13,000 RPM
+avg seek 6ms
+Average number of sectors/track 5,000
+surfaces 4
+sector size 512 bytes
+
+
+For each case below, suppose that a program reads the logical blocks of the
+file sequentially, one after the other, and that the time to position the head over
+the first block is Tavg seek + Tavg rotation.
+
+Tavg seek = 6ms
+
+Tavg rotation = 1/2 * (60/13000) * 1000
+
+Tavg rotation = 2.3
+
+Tavg transfer = (60/13000) * 1000 * 1/5000
+
+Tavg transfer = 0,00092
+
+There is 10000 blocks
+
+2 rotations since 10000 / 5000 = 2
+
+
+A. Best case: Estimate the optimal time (in ms) required to read the file given
+the best possible mapping of logical blocks to disk sectors (i.e., sequential).
+
+Tavg seek + Tavg rotation + 2 * Tmax rotation
+
+6 + 2.3 + 9.22 = 17.52ms
+
+B) Random case: Estimate the time (in ms) required to read the file if blocks
+are mapped randomly to disk sectors.
+
+blocks (Tavg seek + Tavg rotation)
+
+10 000 * (6 + 2.3) = 83ms
+
+

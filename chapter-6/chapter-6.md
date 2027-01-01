@@ -93,4 +93,76 @@ blocks (Tavg seek + Tavg rotation)
 
 10 000 * (6 + 2.3) = 83ms
 
+## problem 6.5
 
+As we have seen, a potential drawback of SSDs is that the underlying flash memory
+can wear out. For example, for the SSD in Figure 6.14, Intel guarantees about
+128 petabytes (128 × 10^15 bytes) of writes before the drive wears out. Given
+this assumption, estimate the lifetime (in years) of this SSD for the following
+workloads:
+
+A) Worst case for sequential writes: The SSD is written to continuously at a rate
+of 470 MB/s (the average sequential write throughput of the device).
+
+272340426 s
+4539007 min
+75650 h
+3152 days
+9 years
+
+B) Worst case for random writes: The SSD is written to continuously at a rate
+of 303 MB/s (the average random write throughput of the device).
+
+422442244 s
+7040704 min
+117345 h
+4889 days
+13 years
+
+
+C) Average case: The SSD is written to at a rate of 20 GB/day (the average
+daily write rate assumed by some computer manufacturers in their mobile
+computer workload simulations).
+
+6 400 000 days
+
+17,5 years
+
+## problem 6.6
+
+Using the data from the years 2005 to 2015 in Figure 6.15(c), estimate the year
+when you will be able to buy a petabyte (10 ^15 bytes) of rotating disk storage for
+$200. Assume actual dollars (no inflation).
+
+Around 2027.
+
+## problem 6.7
+
+Permute the loops in the following function so that it scans the three-dimensional
+array a with a stride-1 reference pattern.
+```c
+ int productarray3d(int a[N][N][N])
+ {
+  int i, j, k, product = 1;
+
+ for (j = N-1; j >= 0; j--) {
+   for (k = N-1; k >= 0; k--) {
+    for (i = N-1; i >= 0; i--) {
+        product *= a[j][k][i];
+     }
+    }
+  }
+ return product;
+ }
+
+```
+
+## problem 6.8
+
+The three functions in Figure 6.20 perform the same operation with varying de-
+grees of spatial locality. Rank-order the functions with respect to the spatial local-
+ity enjoyed by each. Explain how you arrived at your ranking.
+
+clear 1 wins because since it access every vel before starting to access acc it has the best spatial locality
+
+clear 2 wins over clear 3 because it access every array element in order but it perform worst than clear 1 because it access vel[0] then acc[0] , vel[1] then acc[1], vel[2] then acc[2] which is worst in spatial locality than acceding the 3 vel element first then the 3 acc element

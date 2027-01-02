@@ -166,3 +166,80 @@ ity enjoyed by each. Explain how you arrived at your ranking.
 clear 1 wins because since it access every vel before starting to access acc it has the best spatial locality
 
 clear 2 wins over clear 3 because it access every array element in order but it perform worst than clear 1 because it access vel[0] then acc[0] , vel[1] then acc[1], vel[2] then acc[2] which is worst in spatial locality than acceding the 3 vel element first then the 3 acc element
+
+## problem 6.9
+
+The following table gives the parameters for a number of different caches. For
+each cache, determine the number of cache sets (S), tag bits (t), set index bits (s),
+and block offset bits (b).
+
+Cache               m       C     B     E     S     t     s   b
+1.                  32    1,024   4     1    256    22    8   2
+2.                  32    1,024   8     4    32     24    5   3
+3.                  32    1,024   32    32    1     27    0   5
+
+## problem 6.10
+
+In the previous dotprod example, what fraction of the total references to x and y
+will be hits once we have padded array x?
+
+
+For both x and y once the array is padded it will hit the catch 6 times out of 8 which is 3/4.
+
+## problem 6.11
+
+Imagine a hypothetical cache that uses the high-order s bits of an address as the
+set index. For such a cache, contiguous chunks of memory blocks are mapped to
+the same cache set.
+A) How many blocks are in each of these contiguous array chunks?
+
+2^ t
+
+B) Consider the following code that runs on a system with a cache of the form
+(S,E,B,m)= (512, 1, 32, 32):
+
+```c
+int array[4096];
+for (i = 0; i < 4096; i++)
+sum += array[i];
+
+```
+What is the maximum number of array blocks that are stored in the cache
+at any point in time?
+
+4096 * 4 / 32 = 512 blocks so only 1 block at a time.
+
+## problem 6.12
+
+The problems that follow will help reinforce your understanding of how caches
+work. Assume the following:
+The memory is byte addressable.
+Memory accesses are to 1-byte words (not to 4-byte words).
+Addresses are 13 bits wide.
+The cache is two-way set associative (E= 2), with a 4-byte block size (B= 4)
+and eight sets (S= 8).
+The contents of the cache are as follows, with all numbers given in hexadecimal
+notation.
+
+2-way set associative cache
+                                Line 0                                                              Line 1
+Set index  Tag        Valid       Byte 0    Byte 1      Byte 2    Byte 3      Tag     Valid     Byte 0    Byte 1    Byte 2    Byte 3
+0          09           1         86          30          3F        10         0        0         —         —         —          —
+1          45           1         60          4F          E0        23         38       1         00        BC        0B         37
+2          EB           0         —           —           —         —          0B       0         —         —         —          —
+3          06           0         —           —           —         —          32       1         12        08        7B         AD
+4          C7           1         06          78          07        C5         05       1         40        67        C2         3B
+5          71           1         0B          DE          18        4B         6E       0         —         —         —           —
+6          91           1         A0          B7          26        2D         F0       0         —         —         —           —
+7          46           0         —           —           —         —          DE       1         12        C0        8           37
+
+The following figure shows the format of an address (1 bit per box). Indicate
+(by labeling the diagram) the fields that would be used to determine the following:
+
+CO. The cache block offset
+
+CI. The cache set index
+
+CT. The cache tag
+
+CT CT CT CT CT CT CT CT CI CI CI C0 C0
